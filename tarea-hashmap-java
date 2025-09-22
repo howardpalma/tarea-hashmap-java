@@ -1,0 +1,62 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ */
+
+package com.mycompany.tareahashmap;
+import java.util.HashMap;
+/**
+ *
+ * @author Howard
+ */
+public class TareaHashMap {
+
+    public static void main(String[] args) {
+        // 1. Crear el mapa
+        HashMap<String, Object> informacionPersonal = new HashMap<>();
+        
+        // Agregar las claves iniciales
+        informacionPersonal.put("nombre", "Juan Pérez");
+        informacionPersonal.put("edad", 30);
+        informacionPersonal.put("ciudad", "Madrid");
+        
+        System.out.println("Mapa inicial: " + informacionPersonal);
+        
+        // 2. Acceder y modificar valores
+        // Acceder al valor de "ciudad" y cambiarlo
+        String ciudadAnterior = (String) informacionPersonal.get("ciudad");
+        informacionPersonal.put("ciudad", "Barcelona");
+        System.out.println("Ciudad cambiada de '" + ciudadAnterior + "' a '" + 
+                          informacionPersonal.get("ciudad") + "'");
+        
+        // Agregar nueva clave-valor para "profesion"
+        informacionPersonal.put("profesion", "Ingeniero de Software");
+        System.out.println("Profesión agregada: " + informacionPersonal.get("profesion"));
+        
+        // 3. Verificar existencia de claves
+        boolean existeTelefono = informacionPersonal.containsKey("telefono");
+        System.out.println("¿Existe la clave 'telefono'? " + existeTelefono);
+        
+        // Si no existe, agregarla con putIfAbsent
+        informacionPersonal.putIfAbsent("telefono", "+34 612 345 678");
+        System.out.println("Teléfono agregado: " + informacionPersonal.get("telefono"));
+        
+        // 4. Eliminar una clave
+        Object edadEliminada = informacionPersonal.remove("edad");
+        System.out.println("Clave 'edad' eliminada. Valor eliminado: " + edadEliminada);
+        
+        // 5. Imprimir el resultado final
+        System.out.println("\n=== CONTENIDO FINAL DEL HASHMAP ===");
+        
+        // Imprimir usando forEach (Java 8+)
+        System.out.println("Recorriendo con forEach:");
+        informacionPersonal.forEach((clave, valor) -> {
+            System.out.println("Clave: " + clave + " -> Valor: " + valor);
+        });
+        
+        // También se puede imprimir directamente
+        System.out.println("\nContenido completo: " + informacionPersonal);
+        
+        // Mostrar tamaño final del mapa
+        System.out.println("Tamaño del mapa: " + informacionPersonal.size() + " elementos");
+    }
+}
